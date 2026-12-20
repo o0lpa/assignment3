@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 
+import 'data/sample_menu.dart';
 import 'screens/home_screen.dart';
+import 'state/menu_scope.dart';
+import 'state/menu_store.dart';
 
-void main() => runApp(const MyApp());
+void main() {
+  // One shared model for the whole app, placed above MaterialApp
+  // so every route (every screen) can read it.
+  final store = MenuStore(sampleMenu);
+  runApp(MenuScope(store: store, child: const MyApp()));
+}
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});

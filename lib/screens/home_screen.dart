@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/app_drawer.dart';
+import '../widgets/favourites_badge.dart';
 import 'about_screen.dart';
 import 'menu_screen.dart';
 import 'registration_screen.dart';
@@ -28,6 +29,10 @@ class HomeScreen extends StatelessWidget {
             tooltip: 'Toggle theme',
             icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
             onPressed: () => onToggleTheme(isDark),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(right: 16),
+            child: FavouritesBadge(),
           ),
         ],
       ),

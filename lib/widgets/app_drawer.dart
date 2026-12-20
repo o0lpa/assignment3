@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../screens/about_screen.dart';
 import '../screens/menu_screen.dart';
 import '../screens/registration_screen.dart';
+import 'favourites_badge.dart';
 
 /// The drawer shown on every top-level screen.
 class AppDrawer extends StatelessWidget {
@@ -31,11 +32,18 @@ class AppDrawer extends StatelessWidget {
             decoration: BoxDecoration(color: theme.colorScheme.primaryContainer),
             child: Align(
               alignment: Alignment.bottomLeft,
-              child: Text(
-                'Restaurant',
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  color: theme.colorScheme.onPrimaryContainer,
-                ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Restaurant',
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        color: theme.colorScheme.onPrimaryContainer,
+                      ),
+                    ),
+                  ),
+                  const FavouritesBadge(), // same shared count on every screen
+                ],
               ),
             ),
           ),

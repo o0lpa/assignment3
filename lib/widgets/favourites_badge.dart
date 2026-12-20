@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
 
-/// A heart icon with a counter on it.
-class FavouritesBadge extends StatelessWidget {
-  const FavouritesBadge({super.key, required this.count});
+import '../state/menu_scope.dart';
 
-  final int count;
+/// A heart icon with the number of favourites. It listens to the shared
+/// MenuStore itself, so it updates immediately from any screen.
+class FavouritesBadge extends StatelessWidget {
+  const FavouritesBadge({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Badge(
-      isLabelVisible: count > 0,
-      label: Text('$count'),
-      child: const Icon(Icons.favorite),
+    final store = MenuScope.of(context);
+    return ListenableBuilder(
+      listenable: store,
+      builder: (context, _) => Badge(
+        isLabelVisible: store.favouriteCount > 0,
+        label: Text('${store.favouriteCount}'),
+        child: const Icon(Icons.favorite),
+      ),
     );
   }
 }
